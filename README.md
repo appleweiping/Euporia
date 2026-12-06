@@ -4,7 +4,7 @@
 
 **Supply-Chain Verified, Collision-Aware, Receipt-Gated Capability Runtime & Curated Skill Suite for AI Agents**
 
-[**English**](README.md) · [**简体中文**](README.zh-CN.md) · [**Interactive Workbench**](site/index.html) · [**Skill Index**](SKILL-INDEX.md) · [**Pinned Upstream Catalog**](THIRD_PARTY_SKILLS.md) · [**Lockfile**](skills.lock.json)
+[**English**](README.md) · [**简体中文**](README.zh-CN.md) · [**Interactive Workbench**](https://appleweiping.github.io/Euporia/) · [**Skill Index**](SKILL-INDEX.md) · [**Pinned Upstream Catalog**](THIRD_PARTY_SKILLS.md) · [**Lockfile**](skills.lock.json)
 
 </div>
 

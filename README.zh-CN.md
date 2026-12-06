@@ -4,7 +4,7 @@
 
 **面向多客户端 AI Agent 的可验证供应链、对比防撞车路由与审批回执执行底座及精选技能集**
 
-[**English**](README.md) · [**简体中文**](README.zh-CN.md) · [**交互式演示工作台**](site/index.html) · [**技能索引**](SKILL-INDEX.md) · [**外部锁定目录**](THIRD_PARTY_SKILLS.md) · [**锁文件**](skills.lock.json)
+[**English**](README.md) · [**简体中文**](README.zh-CN.md) · [**交互式演示工作台**](https://appleweiping.github.io/Euporia/) · [**技能索引**](SKILL-INDEX.md) · [**外部锁定目录**](THIRD_PARTY_SKILLS.md) · [**锁文件**](skills.lock.json)
 
 </div>
 
