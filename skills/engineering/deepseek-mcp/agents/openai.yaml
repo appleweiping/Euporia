@@ -1,0 +1,7 @@
+interface:
+  display_name: "DeepSeek MCP Sidecar"
+  short_description: "Attach a bounded zero-dep DeepSeek MCP sidecar tool for summarization, translation, and drafting."
+  default_prompt: "Use $deepseek-mcp to configure or verify the local DeepSeek stdio MCP sidecar without exposing file-editing permissions."
+
+policy:
+  allow_implicit_invocation: true

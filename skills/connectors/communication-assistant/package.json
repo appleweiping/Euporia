@@ -1,0 +1,15 @@
+{
+  "name": "communication-assistant",
+  "version": "1.1.0",
+  "description": "Zero-dependency approval-gated outbox and routing helpers for multi-channel communication adapters",
+  "type": "module",
+  "engines": {
+    "node": ">=18.3.0"
+  },
+  "scripts": {
+    "outbox": "node scripts/outbox.js",
+    "check": "node --check scripts/outbox.js"
+  },
+  "keywords": ["communication", "wechat", "whatsapp", "qq", "feishu", "outbox", "skill"],
+  "license": "Apache-2.0"
+}

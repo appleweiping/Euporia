@@ -1,50 +1,85 @@
 # Skill Index
 
-One entry per skill in this repo: what it does, when to use it, and where it lives.
-Agents should pick a skill from the request itself, not only when the skill is named,
-then read that skill's `SKILL.md` before starting.
+Canonical routing index for the 9 first-party skills in **Euporia** (`Εὐπορία`), organized across six capability domains (`governance`, `engineering`, `workspace`, `connectors`, `media`, `personas`).
 
-Third-party skills I use (debugging, TDD, code review, security review, documents,
-Lark, frontend design, ...) are not in this repo. They are listed with pinned upstream
-commits in [THIRD_PARTY_SKILLS.md](THIRD_PARTY_SKILLS.md) and download into
-`third_party/` with `scripts/fetch-third-party.sh` or `.ps1`.
+Coding and desktop agents can discover and rank these skills automatically via `python3 -m euporia route "<request>"` (or the `euporia_route` MCP tool), then load only the matched `SKILL.md` (`L1`) while keeping `references/` and `assets/` (`L2`) deferred until needed.
 
-## workstation-maintenance
-- What: Inventory local drives, plan file moves in type-grouped batches (30-day age gate, 100 items per batch), move a drive's top-level folders behind junctions, write rollback manifests. Protected folders come from a local `config.json`.
-- When: "clean up / organize my drives", "tidy my Downloads", preparing or approving a move batch, undoing a move.
-- Path: [skills/vipin/workstation-maintenance](skills/vipin/workstation-maintenance)
+External third-party packs (30 commit-pinned repositories) are cataloged in [THIRD_PARTY_SKILLS.md](THIRD_PARTY_SKILLS.md) and verified against [`skills.lock.json`](skills.lock.json).
 
-## project-hardness
-- What: Build a `.agent/` model of a project (architecture, constraints, modules, blast radius) and turn a vague requirement into a task spec with edit paths, risks and test commands. Engine: `scripts/wiki.py hardness` in [WEIPING_WIKI](https://github.com/appleweiping/WEIPING_WIKI).
-- When: Starting on an unfamiliar or large project, checking what a change could break, or before acting on an unclear request.
-- Path: [skills/vipin/project-hardness](skills/vipin/project-hardness)
+---
 
-## literature-to-manga
-- What: Rank candidate books, then produce an adaptation brief, manga bible, chapter/page/panel scripts and a JSONL image-prompt pack.
-- When: Adapting a novel, biography or history text into manga or comics, or picking which book in a folder to adapt.
-- Path: [skills/vipin/literature-to-manga](skills/vipin/literature-to-manga)
+## Governance
 
-## communication-assistant
-- What: Triage, summarize (in Chinese) and draft replies across WeChat, WhatsApp, QQ, Feishu/Lark and email; keeps a local outbox; prefill, never send without approval.
-- When: "what did I miss", "draft a reply to ...", "prefill this message", anything spanning several chat apps.
-- Path: [skills/vipin/communication-assistant](skills/vipin/communication-assistant)
+### euporia-steward
+- **What**: Validate `SKILL.md` contracts, run static supply-chain security and secret/path audits, verify `skills.lock.json` Merkle pins, inspect pairwise trigger collisions, materialize cross-agent symlinks/junctions, and stage execution receipts.
+- **When**: Auditing a new or third-party skill pack, checking trigger overlap, syncing `skills.lock.json`, linking skills into Claude Code / Codex / Cursor / OpenCode / Gemini CLI, or staging a dry-run receipt.
+- **Execution Mode**: `governance-gate`
+- **Path**: [skills/governance/euporia-steward](skills/governance/euporia-steward)
 
-## feishu-bridge
-- What: Routing rules for Feishu/Lark: official `lark-cli` API first, browser automation only for web-only pages and forms.
-- When: Any Feishu/Lark link, doc, wiki, Base, Sheets, message or form (飞书文档、知识库、多维表格、表单).
-- Path: [skills/vipin/feishu-bridge](skills/vipin/feishu-bridge)
+---
 
-## wechat-video-channel-publish
-- What: Playwright CLI for WeChat Channels (微信视频号): QR login, cookie check, upload, schedule, draft, cover, description.
-- When: Publishing or scheduling a video on 视频号.
-- Path: [skills/vipin/wechat-video-channel-publish](skills/vipin/wechat-video-channel-publish)
+## Engineering
 
-## lidang-perspective
-- What: Persona skill built with nuwa-skill from 立党 (Li Dang)'s public writing; mental models and decision heuristics for career, tech, immigration and education paths.
-- When: "用立党的视角", "立党会怎么看", or a request for his angle on a path decision.
-- Path: [skills/standalone/lidang-perspective](skills/standalone/lidang-perspective)
+### project-hardness
+- **What**: Build a deterministic static codebase model under `<project>/.agent/` (`architecture.md`, `constraints.md`, `modules.json`) via the bundled zero-dependency AST/import analyzer (`scripts/hardness.py`), compute reverse blast radius, and harden vague prompts into concrete task specs.
+- **When**: Entering an unfamiliar or multi-module repository, checking what downstream modules and tests break before refactoring, or turning an underspecified request into an actionable plan.
+- **Execution Mode**: `dry-run-first`
+- **Path**: [skills/engineering/project-hardness](skills/engineering/project-hardness)
 
-## deepseek-mcp
-- What: Small MCP server with one tool, `deepseek_chat`, so Codex can hand cheap summarizing or rewriting to DeepSeek.
-- When: Setting up or using DeepSeek as a side model inside Codex.
-- Path: [skills/standalone/deepseek-mcp](skills/standalone/deepseek-mcp)
+### deepseek-mcp
+- **What**: Zero-dependency local JSON-RPC 2.0 Stdio MCP sidecar server (`deepseek_mcp.py` and `deepseek_mcp.mjs`) exposing a bounded text-only `deepseek_chat` tool (supporting both newline-delimited and `Content-Length` MCP transports).
+- **When**: Offloading batch summarization, translation, classification, or low-cost text drafting to DeepSeek inside Claude Code, Codex, Cursor, or OpenCode without switching the primary coding model or granting filesystem write tools.
+- **Execution Mode**: `read-only-sidecar`
+- **Path**: [skills/engineering/deepseek-mcp](skills/engineering/deepseek-mcp)
+
+---
+
+## Workspace
+
+### workstation-maintenance
+- **What**: Inventory local Windows drives, group candidate file moves into small approval batches (30-day age gate, 100 items per batch), relocate cluttered drive-root folders behind NTFS junctions, and write reversible rollback manifests while enforcing `config.json` `protected_roots`.
+- **When**: Cleaning up cluttered Windows drives or Downloads folders, preparing or approving a staged file-move batch, or rolling back an earlier move.
+- **Execution Mode**: `receipt-gated`
+- **Path**: [skills/workspace/workstation-maintenance](skills/workspace/workstation-maintenance)
+
+---
+
+## Connectors
+
+### communication-assistant
+- **What**: Triage unread threads, summarize conversations in Chinese, draft replies, and stage SHA-256-sealed local outbox items (`scripts/outbox.js`, zero npm dependencies) across WeChat, WhatsApp, QQ, Feishu/Lark, and email under a strict prefill-first, approval-gated policy.
+- **When**: Summarizing missed messages across chat apps, drafting or prefilling replies without sending, or holding sensitive replies in a local outbox until explicit approval.
+- **Execution Mode**: `receipt-gated`
+- **Path**: [skills/connectors/communication-assistant](skills/connectors/communication-assistant)
+
+### feishu-bridge
+- **What**: Route Feishu/Lark tasks to official `lark-cli` API commands and `lark-*` skills first, reserving logged-in browser automation strictly for web-only pages and interactive forms.
+- **When**: Reading, summarizing, searching, creating, or updating Feishu/Lark documents, wikis, Drive files, Base/bitable tables, Sheets, messages, or forms.
+- **Execution Mode**: `api-first-dry-run`
+- **Path**: [skills/connectors/feishu-bridge](skills/connectors/feishu-bridge)
+
+---
+
+## Media
+
+### literature-to-manga
+- **What**: Inventory and rank candidate prose works (`scripts/inventory_books.py`, `extract_text.py`, `chunk_source.py`), then produce an adaptation brief, manga bible, page-by-page panel scripts, and a JSONL visual prompt pack.
+- **When**: Adapting a novel, biography, or historical text archive into manga or comic storyboards, or selecting which book in a local archive best fits visual adaptation.
+- **Execution Mode**: `artifact-pack`
+- **Path**: [skills/media/literature-to-manga](skills/media/literature-to-manga)
+
+### wechat-video-channel-publish
+- **What**: Local Playwright CLI for WeChat Channels (微信视频号) supporting QR login, cookie validation, short-video upload, cover selection, long descriptions, scheduled publishing, and best-effort draft saving. Derived from MIT-licensed [puppyfront-web/social-publish-skills](https://github.com/puppyfront-web/social-publish-skills).
+- **When**: Validating creator login state or uploading/scheduling short videos on WeChat Channels.
+- **Execution Mode**: `receipt-gated`
+- **Path**: [skills/media/wechat-video-channel-publish](skills/media/wechat-video-channel-publish)
+
+---
+
+## Personas
+
+### lidang-perspective
+- **What**: Explicit opt-in analytical persona distilled from Li Dang's public writing (5 mental models, 8 decision heuristics) for evaluating career, technical, education, and path-planning trade-offs in Chinese.
+- **When**: Only when the user explicitly requests this perspective (`用立党的视角`, `立党会怎么看`, `lidang perspective`). Suppressed during ordinary engineering or communication routing.
+- **Execution Mode**: `opt-in-persona`
+- **Path**: [skills/personas/lidang-perspective](skills/personas/lidang-perspective)

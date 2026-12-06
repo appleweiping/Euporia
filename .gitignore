@@ -1,6 +1,10 @@
 node_modules/
 __pycache__/
 *.pyc
+*.pyo
+*.egg-info/
+build/
+dist/
 .env
 *.env
 *.local
@@ -17,23 +21,21 @@ tmp/
 *.db
 *.log
 .gstack/
+.euporia/
+.agent/
+.wiki-tmp/
+skills/**/.local/
 
 # Third-party skills fetched by scripts/fetch-third-party.{sh,ps1}.
 third_party/
 
-# Local-only folders on my machine (upstream clones, generated agent staging,
-# packs whose license I have not checked). Never commit them.
+# Local-only staging directories that must never be committed.
 repos/
 staging/
+disk-audit/
 hooks/claude-memory-kit/
 skills/game-studios/
 skills/godogen/
-
-# Local disk audit ledger written by my wiki tooling; never publish it.
-disk-audit/
-
-# Skill folders that used to hold vendored third-party copies (see
-# THIRD_PARTY_SKILLS.md). Ignored so a local copy is not committed again.
 skills/anthropics/
 skills/claude-plugins-official/
 skills/composio/
@@ -44,32 +46,3 @@ skills/inkos/
 skills/obra-superpowers/
 skills/shadcn/
 skills/trailofbits/
-skills/vipin/chrome-automation/
-skills/vipin/content-creation-publisher/
-skills/vipin/frontend-design/
-skills/vipin/lark-*/
-skills/vipin/llm4ppt(html)/
-skills/vipin/paper-orchestra/
-skills/vipin/readme-blueprint-generator/
-skills/standalone/_video_style_analysis/
-skills/standalone/anbeime-skill/
-skills/standalone/build-mcp-app/
-skills/standalone/build-mcp-server/
-skills/standalone/build-mcpb/
-skills/standalone/canon-pianist-ai-video-project/
-skills/standalone/codegraph-add-lang/
-skills/standalone/codegraph-agent-eval/
-skills/standalone/colleague-skill/
-skills/standalone/darwin-skill/
-skills/standalone/gsap-*/
-skills/standalone/gstack/
-skills/standalone/hookify-writing-rules/
-skills/standalone/huashu-design/
-skills/standalone/karpathy-guidelines/
-skills/standalone/mattpocock-skills/
-skills/standalone/nuwa-skill/
-skills/standalone/nuwa-skill.zip
-skills/standalone/presentation-as-code/
-skills/standalone/session-report/
-skills/standalone/understand/
-skills/standalone/understand-*/

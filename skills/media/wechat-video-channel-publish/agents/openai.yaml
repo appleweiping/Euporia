@@ -1,0 +1,7 @@
+interface:
+  display_name: "WeChat Video Channel Publish"
+  short_description: "Validate login cookies and upload, schedule, or draft WeChat Channels videos via Playwright CLI."
+  default_prompt: "Use $wechat-video-channel-publish to verify cookie state and stage a WeChat Channels video upload or scheduled publish safely."
+
+policy:
+  allow_implicit_invocation: true

@@ -1,0 +1,7 @@
+interface:
+  display_name: "Lidang Path Perspective"
+  short_description: "Explicit opt-in career and tech-path advisor modeled on Li Dang's public mental models."
+  default_prompt: "Use $lidang-perspective to analyze this career, education, or technical path decision."
+
+policy:
+  allow_implicit_invocation: false

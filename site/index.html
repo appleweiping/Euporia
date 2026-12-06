@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Euporia (Εὐπορία) — Agent Capability Governance &amp; Skill Workbench</title>
+  <meta
+    name="description"
+    content="Interactive field manual and routing workbench for Euporia: supply-chain verified, collision-aware, receipt-gated Agent Skills across Claude Code, Codex, Cursor, OpenCode, and Gemini CLI."
+  />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&amp;family=Plus+Jakarta+Sans:wght@400;500;600;700&amp;family=Source+Serif+4:ital,opsz,wght@0,8..60,600;0,8..60,700;1,8..60,400&amp;display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-inner">
+      <a href="#top" class="brand-mark" id="nav-brand">
+        <span class="brand-title">Euporia</span>
+        <span class="brand-greek">Εὐπορία</span>
+      </a>
+      <nav class="header-nav" aria-label="Primary sections">
+        <a href="#scenarios" class="nav-link" id="nav-scenarios" data-i18n="navScenarios">日常场景推演</a>
+        <a href="#router" class="nav-link" id="nav-router" data-i18n="navRouter">实时意图试路由</a>
+        <a href="#shelf" class="nav-link" id="nav-shelf" data-i18n="navShelf">技能书架与挂载</a>
+        <div class="lang-switch" role="group" aria-label="Language switcher">
+          <button type="button" class="lang-btn active" id="lang-zh" data-lang="zh">中文</button>
+          <button type="button" class="lang-btn" id="lang-en" data-lang="en">EN</button>
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <main class="page-main" id="top">
+    <section class="masthead" aria-labelledby="hero-heading">
+      <p class="masthead-kicker" id="hero-kicker" data-i18n="heroKicker">
+        CROSS-AGENT CAPABILITY GOVERNANCE &amp; CURATED SKILL SUITE
+      </p>
+      <h1 id="hero-heading" data-i18n="heroTitle">
+        让编程与桌面 Agent 找对技能、看清边界、先演练再动手。
+      </h1>
+      <p class="masthead-lead" id="hero-lead" data-i18n="heroLead">
+        Euporia 取名自古希腊司掌“丰沛资源与顺畅通路”的时序女神（与代表“死胡同与能力匮乏”的 Aporia 相对）。它把原本散乱的个人与第三方 SKILL.md 目录，整理为一套带锁文件哈希校验、对比式防撞车路由、以及人工审批回执单的跨工具能力底座。
+      </p>
+
+      <div class="ledger-strip" id="masthead-metrics">
+        <div class="ledger-metric">
+          <span class="ledger-value" id="metric-skills">9 + 30</span>
+          <span class="ledger-label" data-i18n="metricSkillsLabel">精选自研技能与固定提交哈希的外部技能包</span>
+        </div>
+        <div class="ledger-metric">
+          <span class="ledger-value" id="metric-recall">100%</span>
+          <span class="ledger-label" data-i18n="metricRecallLabel">双语基准集首位命中率（超纲请求自动拒识）</span>
+        </div>
+        <div class="ledger-metric">
+          <span class="ledger-value" id="metric-savings">90.6%</span>
+          <span class="ledger-label" data-i18n="metricSavingsLabel">按需分层加载节省的上下文窗口体积</span>
+        </div>
+        <div class="ledger-metric">
+          <span class="ledger-value" id="metric-deps">Zero</span>
+          <span class="ledger-label" data-i18n="metricDepsLabel">Python 3.10+ 标准库直跑，无需额外第三方依赖</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 1: Everyday Scenarios -->
+    <section class="workbench-section" id="scenarios" aria-labelledby="scenarios-heading">
+      <div class="section-header">
+        <span class="section-index">01 / WORKFLOW WALKTHROUGH</span>
+        <h2 id="scenarios-heading" data-i18n="sec1Title">从四个真实日常任务，看懂 Euporia 如何工作</h2>
+        <p class="section-desc" data-i18n="sec1Desc">
+          不讲空泛概念：点击左侧任一日常需求，逐步查看系统如何挑选技能、节省上下文、核查安全边界，并亲手点按审批回执或模拟中途篡改拦截。
+        </p>
+      </div>
+
+      <div class="scenario-desk">
+        <div class="scenario-rail" id="scenario-tabs" role="tablist" aria-label="Everyday scenarios"></div>
+        <article class="scenario-sheet" id="scenario-detail" aria-live="polite"></article>
+      </div>
+    </section>
+
+    <!-- Section 2: Live Contrastive Router -->
+    <section class="workbench-section" id="router" aria-labelledby="router-heading">
+      <div class="section-header">
+        <span class="section-index">02 / CONTRASTIVE ROUTING SANDBOX</span>
+        <h2 id="router-heading" data-i18n="sec2Title">输入你平时会对 Agent 说的话，实时测试分流与拒识</h2>
+        <p class="section-desc" data-i18n="sec2Desc">
+          下方直接运行 Euporia 的五字段 BM25F + 负向边界排斥路由器。你可以输入中英文自然语言，也可以点选容易混淆或完全超纲的句子，观察它是精准命中、双技能协同，还是坦诚保持沉默。
+        </p>
+      </div>
+
+      <div class="router-sheet">
+        <form class="router-input-row" id="router-form">
+          <input
+            type="text"
+            class="router-input"
+            id="router-query-input"
+            autocomplete="off"
+            value="帮我看下微信和飞书未读消息，先拟好回复存草稿箱别发出去"
+            aria-label="Natural-language task prompt"
+          />
+          <button type="submit" class="btn btn-primary" id="router-submit-btn" data-i18n="routeBtn">
+            试路由
+          </button>
+        </form>
+
+        <div class="sample-prompts" id="sample-chips"></div>
+        <div class="router-verdict" id="router-verdict"></div>
+
+        <div class="table-scroll">
+          <table class="candidate-table" id="router-results-table">
+            <thead>
+              <tr>
+                <th data-i18n="thSkill">候选技能</th>
+                <th data-i18n="thDomain">所属域</th>
+                <th data-i18n="thScore">净得分 / 占比</th>
+                <th data-i18n="thTerms">命中词元与负向抑制</th>
+                <th data-i18n="thFootprint">上下文开销 (L1 / 延后 L2)</th>
+              </tr>
+            </thead>
+            <tbody id="router-results-body"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 3: Skill Shelf & Link Builder -->
+    <section class="workbench-section" id="shelf" aria-labelledby="shelf-heading">
+      <div class="section-header">
+        <span class="section-index">03 / SKILL SHELF &amp; MULTI-AGENT LINKER</span>
+        <h2 id="shelf-heading" data-i18n="sec3Title">浏览全部技能目录，一键生成你的客户端挂载命令</h2>
+        <p class="section-desc" data-i18n="sec3Desc">
+          点选任意技能查看渐进式上下文开销，并在下方选择你正在使用的 Agent 客户端与操作系统，生成非破坏性的软链接或 Windows 目录联接命令。
+        </p>
+      </div>
+
+      <div class="shelf-toolbar">
+        <div class="domain-filters" id="domain-filters" role="group" aria-label="Filter skills by domain"></div>
+      </div>
+
+      <div class="skill-shelf-grid" id="skill-shelf-grid"></div>
+
+      <div class="linker-box" id="linker-builder">
+        <div class="linker-controls">
+          <label class="control-group" for="select-agent">
+            <span data-i18n="labelAgent">目标客户端</span>
+            <select id="select-agent" class="control-select">
+              <option value="claude">Claude Code (~/.claude/skills)</option>
+              <option value="codex">Codex (~/.codex/skills)</option>
+              <option value="cursor">Cursor (~/.cursor/skills)</option>
+              <option value="opencode">OpenCode (~/.config/opencode/skills)</option>
+              <option value="gemini">Gemini CLI (~/.gemini/skills)</option>
+            </select>
+          </label>
+
+          <label class="control-group" for="select-os">
+            <span data-i18n="labelOs">命令环境</span>
+            <select id="select-os" class="control-select">
+              <option value="cli" data-i18n="osCli">Euporia CLI (跨平台统一挂载)</option>
+              <option value="posix" data-i18n="osPosix">macOS / Linux 原生软链接 (ln -s)</option>
+              <option value="windows" data-i18n="osWin">Windows PowerShell 目录联接 (Junction)</option>
+            </select>
+          </label>
+
+          <label class="control-group" for="select-scope">
+            <span data-i18n="labelScope">挂载范围</span>
+            <select id="select-scope" class="control-select">
+              <option value="selected" id="opt-scope-selected">当前选中技能</option>
+              <option value="all" id="opt-scope-all" data-i18n="scopeAll">全部 9 个自研技能</option>
+            </select>
+          </label>
+        </div>
+
+        <div class="code-block-bar">
+          <code id="generated-link-cmd"></code>
+          <button type="button" class="copy-btn" id="copy-cmd-btn" data-i18n="copyBtn">复制命令</button>
+        </div>
+      </div>
+
+      <details class="upstream-details" id="upstream-drawer">
+        <summary id="upstream-summary" data-i18n="upstreamSummary">
+          展开查看 30 个固定提交哈希的外部上游技能包与许可证隔离策略 (skills.lock.json)
+        </summary>
+        <div class="table-scroll">
+          <table class="candidate-table">
+            <thead>
+              <tr>
+                <th>Pack</th>
+                <th>Upstream Repository</th>
+                <th>Pinned Commit</th>
+                <th>License</th>
+                <th>Isolation Policy</th>
+              </tr>
+            </thead>
+            <tbody id="upstream-table-body"></tbody>
+          </table>
+        </div>
+      </details>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <span id="footer-note">
+      Euporia (Εὐπορία) — Apache-2.0 (with isolated MIT notice on skills/media/wechat-video-channel-publish).
+    </span>
+    <span>
+      <a href="https://github.com/appleweiping/Euporia" id="footer-repo-link">GitHub Repository</a>
+    </span>
+  </footer>
+
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,44 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "euporia"
+version = "1.0.0"
+description = "Euporia (Εὐπορία): Supply-Chain Verified, Collision-Aware, Receipt-Gated Capability Runtime & Curated Skill Suite for AI Agents"
+readme = "README.md"
+license = { file = "LICENSE" }
+requires-python = ">=3.10"
+authors = [
+  { name = "Weiping" }
+]
+keywords = [
+  "ai-agents",
+  "agent-skills",
+  "mcp",
+  "claude-code",
+  "codex",
+  "supply-chain-security",
+  "bm25f",
+  "capability-routing"
+]
+classifiers = [
+  "Development Status :: 5 - Production/Stable",
+  "Intended Audience :: Developers",
+  "License :: OSI Approved :: Apache Software License",
+  "Programming Language :: Python :: 3",
+  "Programming Language :: Python :: 3.10",
+  "Programming Language :: Python :: 3.11",
+  "Programming Language :: Python :: 3.12",
+  "Topic :: Software Development :: Libraries :: Application Frameworks"
+]
+dependencies = []
+
+[project.scripts]
+euporia = "euporia.cli:main"
+
+[tool.setuptools]
+package-dir = {"" = "src"}
+
+[tool.setuptools.packages.find]
+where = ["src"]

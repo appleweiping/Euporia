@@ -79,22 +79,28 @@ My old `skills/vipin/frontend-design` was a second, older copy of Anthropic's
 One skill in this repo began as other people's MIT-licensed code. I edited it for my
 own setup and kept it here, under MIT rather than Apache-2.0, with the upstream notices:
 
-| My skill | Started from | Details |
+| Skill | Started from | Details |
 | --- | --- | --- |
-| [wechat-video-channel-publish](skills/vipin/wechat-video-channel-publish) | [puppyfront-web/social-publish-skills](https://github.com/puppyfront-web/social-publish-skills) `c8a46f6`, the Tencent part; MIT | [THIRD_PARTY_NOTICES.md](skills/vipin/wechat-video-channel-publish/THIRD_PARTY_NOTICES.md), [LICENSE](skills/vipin/wechat-video-channel-publish/LICENSE) |
+| [wechat-video-channel-publish](skills/media/wechat-video-channel-publish) | [puppyfront-web/social-publish-skills](https://github.com/puppyfront-web/social-publish-skills) `c8a46f6`, the Tencent part; MIT | [THIRD_PARTY_NOTICES.md](skills/media/wechat-video-channel-publish/THIRD_PARTY_NOTICES.md), [LICENSE](skills/media/wechat-video-channel-publish/LICENSE) |
 
-## Used, but never copied here
+## Additional external skills & tools
 
-| Upstream repo | License (as stated upstream) | What I use it for |
+| Upstream repo | License (as stated upstream) | How it is used |
 | --- | --- | --- |
-| [jnMetaCode/agency-agents-zh](https://github.com/jnMetaCode/agency-agents-zh) | MIT | Chinese-language specialist subagents (engineering, design, marketing) installed into Claude Code |
-| [Imbad0202/academic-research-skills](https://github.com/Imbad0202/academic-research-skills) | CC BY-NC 4.0 | Planning, writing and reviewing research papers |
-| [jeffvincent/claude-config](https://github.com/jeffvincent/claude-config/tree/2bf5ecae90c7025f018cd1a9989c304d60fae1f7/skills/gmail-skill) (`gmail-skill`, by Jeff Vincent) | No LICENSE file; its `package.json` says MIT | Gmail search, read, label and draft scripts that `communication-assistant` hands email to. Fetched by the script above (`gmail-skill`). |
+| [jeffvincent/claude-config](https://github.com/jeffvincent/claude-config/tree/2bf5ecae90c7025f018cd1a9989c304d60fae1f7/skills/gmail-skill) (`gmail-skill`, by Jeff Vincent) | No root LICENSE file; `package.json` declares MIT | Gmail search, read, label and draft scripts delegated to by [`communication-assistant`](skills/connectors/communication-assistant). Pinned in [`scripts/third-party.txt`](scripts/third-party.txt) (`gmail-skill`, commit `2bf5eca`) and [`skills.lock.json`](skills.lock.json). |
+| [jnMetaCode/agency-agents-zh](https://github.com/jnMetaCode/agency-agents-zh) | MIT | Chinese-language specialist subagents installed separately when needed |
+| [Imbad0202/academic-research-skills](https://github.com/Imbad0202/academic-research-skills) | CC BY-NC 4.0 | External reference workflows for planning and reviewing papers |
 
-## Why they are not vendored any more
+## Why external packs are pinned rather than vendored
 
-This repo is labelled Apache-2.0, and that label only fits code I wrote. Several of
-the copies could not be redistributed that way at all (the Anthropic document
-skills, the CC BY-NC-ND list, repos with no license), and the GPL, AGPL and
-CC-BY-SA packs come with share-alike terms I don't want to mix in. Pointing at
-upstream also means I pick up their fixes instead of keeping stale copies.
+This repository is licensed under Apache-2.0 ([LICENSE](LICENSE)), which only applies to
+first-party code written for Euporia. Several upstream packs cannot be redistributed under
+Apache-2.0 (source-available Anthropic document skills, CC BY-NC-ND lists, repositories
+without an explicit license file), while GPL, AGPL, and CC-BY-SA packs carry share-alike
+obligations kept strictly isolated outside this source tree.
+
+[`skills.lock.json`](skills.lock.json) records all 30 pinned 40-character Git commits from
+[`scripts/third-party.txt`](scripts/third-party.txt) alongside explicit SPDX isolation tiers
+(`permissive`, `copyleft-isolated`, `source-available-external`, `unlicensed-external`), and
+`python3 -m euporia lock --verify` checks both local Merkle tree digests and any materialized
+`third_party/` checkouts for drift.

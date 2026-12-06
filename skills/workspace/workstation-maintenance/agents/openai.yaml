@@ -1,0 +1,7 @@
+interface:
+  display_name: "Workstation Maintenance"
+  short_description: "Inventory Windows drives, plan approval-gated batch moves behind junctions, and roll moves back."
+  default_prompt: "Use $workstation-maintenance to inventory folders and generate an approval-gated move plan with rollback manifests without deleting any files."
+
+policy:
+  allow_implicit_invocation: true

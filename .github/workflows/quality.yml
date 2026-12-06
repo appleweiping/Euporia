@@ -13,7 +13,7 @@ concurrency:
   cancel-in-progress: true
 
 jobs:
-  skills:
+  euporia-governance:
     runs-on: ubuntu-latest
     timeout-minutes: 10
     steps:
@@ -27,14 +27,32 @@ jobs:
         with:
           python-version: "3.12"
 
-      - name: Validate SKILL.md files and run unit tests
-        shell: pwsh
-        run: ./tools/Test-SkillLibrary.ps1 -Strict
+      - name: Set up Node.js
+        uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
+        with:
+          node-version: "22"
 
-      - name: Check relative Markdown links
+      - name: Validate SKILL.md contracts, lockfile, collisions, and routing benchmark
+        env:
+          PYTHONPATH: src
+        run: |
+          python -m euporia validate --strict
+          python -m euporia audit --strict
+          python -m euporia lock --verify
+          python -m euporia collisions
+          python -m euporia eval
+
+      - name: Run Python unit and integration test suites
+        env:
+          PYTHONPATH: src
+        run: |
+          python -m unittest discover -s tests -p "test_*.py"
+          python -m unittest discover -s tools/tests -p "test_*.py"
+
+      - name: Check relative Markdown links and heading anchors
         run: python tools/check_links.py
 
-      - name: Scan for committed secrets and local paths
+      - name: Scan for committed secrets and workstation paths (PowerShell gate)
         shell: pwsh
         run: ./tools/Test-PublicSafety.ps1
 
@@ -49,4 +67,4 @@ jobs:
 
       - name: Run the self-test on temporary folders (Windows PowerShell 5.1)
         shell: powershell
-        run: .\skills\vipin\workstation-maintenance\scripts\Test-WorkstationMaintenance.ps1
+        run: .\skills\workspace\workstation-maintenance\scripts\Test-WorkstationMaintenance.ps1

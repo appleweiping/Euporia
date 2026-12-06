@@ -1,0 +1,7 @@
+interface:
+  display_name: "Project Hardness"
+  short_description: "Map static module blast radius and harden vague requests into concrete task specs before editing."
+  default_prompt: "Use $project-hardness to scan this repository, inspect the blast radius of involved modules, and write a hardened task spec before making code changes."
+
+policy:
+  allow_implicit_invocation: true

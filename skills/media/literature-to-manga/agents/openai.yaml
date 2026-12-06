@@ -1,0 +1,7 @@
+interface:
+  display_name: "Literature To Manga"
+  short_description: "Turn prose novels, biographies, or text archives into manga adaptation packages and panel prompts."
+  default_prompt: "Use $literature-to-manga to inventory candidate books and build a manga adaptation brief, bible, and panel script."
+
+policy:
+  allow_implicit_invocation: true

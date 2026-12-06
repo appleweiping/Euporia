@@ -1,0 +1,7 @@
+interface:
+  display_name: "Euporia Steward"
+  short_description: "Audit skill supply chains, check trigger collisions, verify lockfiles, and manage cross-agent links."
+  default_prompt: "Use $euporia-steward to validate manifests, audit supply-chain safety, check routing collisions, and preview agent links."
+
+policy:
+  allow_implicit_invocation: true

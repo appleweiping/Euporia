@@ -1,0 +1,42 @@
+{
+  "schema_version": "1.0",
+  "positive_cases": [
+    { "query": "organize old files on my Windows drives in small approval batches", "expected": "workstation-maintenance" },
+    { "query": "tidy my cluttered Downloads folder behind junctions and keep a rollback manifest", "expected": "workstation-maintenance" },
+    { "query": "帮我安全整理下载盘里的旧文件，生成可回滚的审批批次", "expected": "workstation-maintenance" },
+    { "query": "harden a vague requirement before editing an unfamiliar repository", "expected": "project-hardness" },
+    { "query": "check the reverse blast radius and affected tests before refactoring router.py", "expected": "project-hardness" },
+    { "query": "接手这个陌生大项目前先扫描架构模块和修改爆炸半径", "expected": "project-hardness" },
+    { "query": "turn a historical novel into a 3-chapter manga script and storyboard prompt pack", "expected": "literature-to-manga" },
+    { "query": "inventory books in my prose archive and generate a manga bible", "expected": "literature-to-manga" },
+    { "query": "把这部人物传记改编成漫画分镜脚本和角色设定集", "expected": "literature-to-manga" },
+    { "query": "triage unread WeChat and WhatsApp messages in Chinese and draft replies without sending", "expected": "communication-assistant" },
+    { "query": "prefill a reply in the chat box and keep it in the local outbox for my approval", "expected": "communication-assistant" },
+    { "query": "帮我看下微信和QQ未读消息，先拟好回复存草稿箱别发出去", "expected": "communication-assistant" },
+    { "query": "summarize a Feishu wiki link and bitable table using lark-cli first", "expected": "feishu-bridge" },
+    { "query": "decide whether to use official Lark CLI or browser fallback for a Feishu form", "expected": "feishu-bridge" },
+    { "query": "读取这篇飞书知识库文档和多维表格链接并总结重点", "expected": "feishu-bridge" },
+    { "query": "upload a short video with cover image and scheduled publish time to WeChat Channels", "expected": "wechat-video-channel-publish" },
+    { "query": "check WeChat Channels login cookie status via Playwright CLI before uploading", "expected": "wechat-video-channel-publish" },
+    { "query": "在微信视频号扫码登录并定时发布一条带封面的短视频", "expected": "wechat-video-channel-publish" },
+    { "query": "configure DeepSeek as a local stdio MCP sidecar for cheap batch summarization", "expected": "deepseek-mcp" },
+    { "query": "set up deepseek_chat tool in Codex without changing my primary coding model", "expected": "deepseek-mcp" },
+    { "query": "在 Claude Code 或 Codex 里挂载 DeepSeek 辅助模型 MCP 做文本摘要", "expected": "deepseek-mcp" },
+    { "query": "career advice on switching from backend to AI infra from lidang perspective", "expected": "lidang-perspective" },
+    { "query": "用立党的视角分析一下读博还是直接去工业界做工程的路径选择", "expected": "lidang-perspective" },
+    { "query": "立党会怎么看当前大模型创业的技术路线", "expected": "lidang-perspective" },
+    { "query": "audit an external SKILL.md pack for prompt injection and verify skills.lock.json", "expected": "euporia-steward" },
+    { "query": "check pairwise trigger collisions and link verified skills into Claude Code and Codex", "expected": "euporia-steward" },
+    { "query": "审计第三方 Agent Skill 的权限安全与锁文件哈希并挂载到多端", "expected": "euporia-steward" }
+  ],
+  "negative_abstention_cases": [
+    "solve the incompressible 3D Navier-Stokes equations with spectral element methods",
+    "book a round-trip economy flight from Amsterdam to Kyoto next Tuesday",
+    "calibrate a Dexcom continuous glucose monitor sensor curve",
+    "synthesize a 60 GHz CMOS power amplifier layout in Cadence Virtuoso",
+    "buy 200 shares of an S&P 500 index ETF in my brokerage account",
+    "tune PostgreSQL autovacuum naptime for a 12 TB billing cluster",
+    "transcribe a Baroque cello suite into four-part brass arrangement",
+    "design a PID controller for an inverted pendulum on FPGA"
+  ]
+}

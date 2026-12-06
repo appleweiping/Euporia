@@ -1,0 +1,7 @@
+interface:
+  display_name: "Feishu Bridge"
+  short_description: "Route Feishu and Lark tasks between official lark-cli API commands and web-only browser fallback."
+  default_prompt: "Use $feishu-bridge to access or summarize this Feishu/Lark resource using official lark-cli API commands first."
+
+policy:
+  allow_implicit_invocation: true

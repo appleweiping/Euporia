@@ -1,0 +1,465 @@
+{
+  "schema_version": "1.0",
+  "generator": "euporia",
+  "lockfile_sha256": "a36bdf0bdccd0cd4c5f8039353120fcb1c27aedd41bf318beeb5cdb33ed15354",
+  "summary": {
+    "local_skill_count": 9,
+    "upstream_pack_count": 30,
+    "upstream_isolation_tiers": {
+      "copyleft-isolated": 3,
+      "permissive": 24,
+      "source-available-external": 2,
+      "unlicensed-external": 1
+    }
+  },
+  "local_skills": [
+    {
+      "name": "communication-assistant",
+      "collection": "connectors",
+      "path": "skills/connectors/communication-assistant",
+      "manifest_path": "skills/connectors/communication-assistant/SKILL.md",
+      "license": "Apache-2.0",
+      "execution_mode": "receipt-gated",
+      "tree_sha256": "a07a7ebc8339a80d37c68fd753c6cb9b52daa431f9cd0573b829709d9f2cd815",
+      "l0_tokens": 146,
+      "l1_tokens": 656,
+      "l2_tokens": 1387
+    },
+    {
+      "name": "deepseek-mcp",
+      "collection": "engineering",
+      "path": "skills/engineering/deepseek-mcp",
+      "manifest_path": "skills/engineering/deepseek-mcp/SKILL.md",
+      "license": "Apache-2.0",
+      "execution_mode": "read-only-sidecar",
+      "tree_sha256": "df29ad882f9a3ba845cb32496dc6232440cca8b7e4554cde4ab901cfc8a7b19e",
+      "l0_tokens": 132,
+      "l1_tokens": 483,
+      "l2_tokens": 320
+    },
+    {
+      "name": "euporia-steward",
+      "collection": "governance",
+      "path": "skills/governance/euporia-steward",
+      "manifest_path": "skills/governance/euporia-steward/SKILL.md",
+      "license": "Apache-2.0",
+      "execution_mode": "governance-gate",
+      "tree_sha256": "6adcf5ffe62925f9b7233067ead983d448393a06b9e10d50f0d22bb798eb6744",
+      "l0_tokens": 195,
+      "l1_tokens": 741,
+      "l2_tokens": 407
+    },
+    {
+      "name": "feishu-bridge",
+      "collection": "connectors",
+      "path": "skills/connectors/feishu-bridge",
+      "manifest_path": "skills/connectors/feishu-bridge/SKILL.md",
+      "license": "Apache-2.0",
+      "execution_mode": "api-first-dry-run",
+      "tree_sha256": "ccf43b9bc21504f5dba27a4e4d285efd16044dd78f4b49bc341bc13a67665ad0",
+      "l0_tokens": 195,
+      "l1_tokens": 1063,
+      "l2_tokens": 484
+    },
+    {
+      "name": "lidang-perspective",
+      "collection": "personas",
+      "path": "skills/personas/lidang-perspective",
+      "manifest_path": "skills/personas/lidang-perspective/SKILL.md",
+      "license": "Apache-2.0",
+      "execution_mode": "opt-in-persona",
+      "tree_sha256": "c5e7833de9482cf8f413bad5edcd08b5588e5f38280f77fba703ff3b20236ca2",
+      "l0_tokens": 307,
+      "l1_tokens": 4840,
+      "l2_tokens": 6315
+    },
+    {
+      "name": "literature-to-manga",
+      "collection": "media",
+      "path": "skills/media/literature-to-manga",
+      "manifest_path": "skills/media/literature-to-manga/SKILL.md",
+      "license": "Apache-2.0",
+      "execution_mode": "artifact-pack",
+      "tree_sha256": "c8783fe15e855cdd3e36e4ddfb9fc25111df5f6ce6a6a4df39ef104a15b87f2a",
+      "l0_tokens": 140,
+      "l1_tokens": 816,
+      "l2_tokens": 2955
+    },
+    {
+      "name": "project-hardness",
+      "collection": "engineering",
+      "path": "skills/engineering/project-hardness",
+      "manifest_path": "skills/engineering/project-hardness/SKILL.md",
+      "license": "Apache-2.0",
+      "execution_mode": "dry-run-first",
+      "tree_sha256": "22f49f1ca639649ae07c96bb364d851d0e1df9f86a881f21389d96c1a7b79cd3",
+      "l0_tokens": 169,
+      "l1_tokens": 708,
+      "l2_tokens": 252
+    },
+    {
+      "name": "wechat-video-channel-publish",
+      "collection": "media",
+      "path": "skills/media/wechat-video-channel-publish",
+      "manifest_path": "skills/media/wechat-video-channel-publish/SKILL.md",
+      "license": "MIT",
+      "execution_mode": "receipt-gated",
+      "tree_sha256": "ec52922be142e5eea1fe1add8274773c8812afc6cad194a04acb622317754017",
+      "l0_tokens": 128,
+      "l1_tokens": 875,
+      "l2_tokens": 3907
+    },
+    {
+      "name": "workstation-maintenance",
+      "collection": "workspace",
+      "path": "skills/workspace/workstation-maintenance",
+      "manifest_path": "skills/workspace/workstation-maintenance/SKILL.md",
+      "license": "Apache-2.0",
+      "execution_mode": "receipt-gated",
+      "tree_sha256": "3ae08916604c0a693b09848f66e72f4fda0088646f3ccf4cfda78bab7e7924a1",
+      "l0_tokens": 155,
+      "l1_tokens": 1409,
+      "l2_tokens": 2691
+    }
+  ],
+  "upstream_packs": [
+    {
+      "name": "anbeime-skill",
+      "repo": "anbeime/skill",
+      "commit": "6646c3a64cd3e2a4f8cb3703c3a298086d4c6dc9",
+      "sparse_paths": [
+        "."
+      ],
+      "license": "NOASSERTION",
+      "isolation_tier": "unlicensed-external"
+    },
+    {
+      "name": "anthropic-document-skills",
+      "repo": "anthropics/skills",
+      "commit": "690f15cac7f7b4c055c5ab109c79ed9259934081",
+      "sparse_paths": [
+        "skills/docx",
+        "skills/pdf",
+        "skills/pptx",
+        "skills/xlsx"
+      ],
+      "license": "Proprietary-Source-Available",
+      "isolation_tier": "source-available-external"
+    },
+    {
+      "name": "anthropic-skills",
+      "repo": "anthropics/skills",
+      "commit": "690f15cac7f7b4c055c5ab109c79ed9259934081",
+      "sparse_paths": [
+        "skills/algorithmic-art",
+        "skills/brand-guidelines",
+        "skills/canvas-design",
+        "skills/claude-api",
+        "skills/doc-coauthoring",
+        "skills/frontend-design",
+        "skills/internal-comms",
+        "skills/mcp-builder",
+        "skills/skill-creator",
+        "skills/slack-gif-creator",
+        "skills/theme-factory",
+        "skills/web-artifacts-builder",
+        "skills/webapp-testing"
+      ],
+      "license": "Apache-2.0",
+      "isolation_tier": "permissive"
+    },
+    {
+      "name": "awesome-claude-code",
+      "repo": "hesreallyhim/awesome-claude-code",
+      "commit": "29755104e1f15404f99db9e5f381e23960efc4a0",
+      "sparse_paths": [
+        ".claude/commands",
+        "resources",
+        "templates",
+        "tools/readme_tree"
+      ],
+      "license": "CC-BY-NC-ND-4.0",
+      "isolation_tier": "source-available-external"
+    },
+    {
+      "name": "beautiful-html-templates",
+      "repo": "zarazhangrui/beautiful-html-templates",
+      "commit": "8a8ae23f46c549976f4ae03e0c3ddfa9626bf09c",
+      "sparse_paths": [
+        "."
+      ],
+      "license": "MIT",
+      "isolation_tier": "permissive"
+    },
+    {
+      "name": "claude-plugins-official",
+      "repo": "anthropics/claude-plugins-official",
+      "commit": "1b527e2ee74e6dbd198e22cd41701c3b6f47dfec",
+      "sparse_paths": [
+        "plugins/agent-sdk-dev",
+        "plugins/claude-code-setup",
+        "plugins/claude-md-management",
+        "plugins/code-modernization",
+        "plugins/code-review",
+        "plugins/code-simplifier",
+        "plugins/commit-commands",
+        "plugins/feature-dev",
+        "plugins/hookify",
+        "plugins/mcp-server-dev",
+        "plugins/mcp-tunnels",
+        "plugins/pr-review-toolkit",
+        "plugins/security-guidance",
+        "plugins/session-report"
+      ],
+      "license": "Apache-2.0",
+      "isolation_tier": "permissive"
+    },
+    {
+      "name": "codegraph-skills",
+      "repo": "colbymchenry/codegraph",
+      "commit": "1be8e7830f7ca37e42a378186b0274e684b1d4d8",
+      "sparse_paths": [
+        ".claude/skills/add-lang",
+        ".claude/skills/agent-eval"
+      ],
+      "license": "MIT",
+      "isolation_tier": "permissive"
+    },
+    {
+      "name": "colleague-skill",
+      "repo": "titanwings/distilly",
+      "commit": "97c75c55449fb1ce9e11ad8967f30d04008554fc",
+      "sparse_paths": [
+        "."
+      ],
+      "license": "MIT",
+      "isolation_tier": "permissive"
+    },
+    {
+      "name": "composio-skills",
+      "repo": "ComposioHQ/awesome-claude-skills",
+      "commit": "be2a406907dbc61b73e6827ded415c96139d13a2",
+      "sparse_paths": [
+        "."
+      ],
+      "license": "Apache-2.0-Declared",
+      "isolation_tier": "permissive"
+    },
+    {
+      "name": "context-engineering-kit",
+      "repo": "NeoLabHQ/context-engineering-kit",
+      "commit": "23e2428e809d77717f8acc9659c374a3a1fcb93e",
+      "sparse_paths": [
+        "plugins"
+      ],
+      "license": "GPL-3.0-only",
+      "isolation_tier": "copyleft-isolated"
+    },
+    {
+      "name": "darwin-skill",
+      "repo": "alchaincyf/darwin-skill",
+      "commit": "2056abfccd924d68ae6baa9193cafff0f666260b",
+      "sparse_paths": [
+        "."
+      ],
+      "license": "MIT",
+      "isolation_tier": "permissive"
+    },
+    {
+      "name": "ecc",
+      "repo": "affaan-m/ECC",
+      "commit": "928076cc08cbb31e8549cea2883b4f51811de1c8",
+      "sparse_paths": [
+        "agents",
+        "hooks",
+        "mcp-configs",
+        "rules",
+        "skills"
+      ],
+      "license": "MIT",
+      "isolation_tier": "permissive"
+    },
+    {
+      "name": "frontend-slides",
+      "repo": "zarazhangrui/frontend-slides",
+      "commit": "8dca834fc61abc9dd633cbe6a74ed7be3d82a608",
+      "sparse_paths": [
+        "."
+      ],
+      "license": "MIT",
+      "isolation_tier": "permissive"
+    },
+    {
+      "name": "gmail-skill",
+      "repo": "jeffvincent/claude-config",
+      "commit": "2bf5ecae90c7025f018cd1a9989c304d60fae1f7",
+      "sparse_paths": [
+        "skills/gmail-skill"
+      ],
+      "license": "MIT-Package-Declared",
+      "isolation_tier": "permissive"
+    },
+    {
+      "name": "graphify",
+      "repo": "Graphify-Labs/graphify",
+      "commit": "990ac706d823bf92275333433fde4ef4782a9139",
+      "sparse_paths": [
+        "."
+      ],
+      "license": "Apache-2.0",
+      "isolation_tier": "permissive"
+    },
+    {
+      "name": "gsap-skills",
+      "repo": "greensock/gsap-skills",
+      "commit": "aed9cfd3277740755f6bfc1155c7aa645403b760",
+      "sparse_paths": [
+        "skills"
+      ],
+      "license": "MIT",
+      "isolation_tier": "permissive"
+    },
+    {
+      "name": "gstack",
+      "repo": "garrytan/gstack",
+      "commit": "920a13a17f463c28a3db75cc27482affb13a4fee",
+      "sparse_paths": [
+        "."
+      ],
+      "license": "MIT",
+      "isolation_tier": "permissive"
+    },
+    {
+      "name": "huashu-design",
+      "repo": "alchaincyf/huashu-design",
+      "commit": "ce69c7d0e55a15404d79c856910eae3adf8c1648",
+      "sparse_paths": [
+        "."
+      ],
+      "license": "MIT",
+      "isolation_tier": "permissive"
+    },
+    {
+      "name": "inkos",
+      "repo": "Narcooo/inkos",
+      "commit": "5c521fa4b3cb066047b7b0fa1e8ed98d63c99624",
+      "sparse_paths": [
+        "skills"
+      ],
+      "license": "AGPL-3.0-only",
+      "isolation_tier": "copyleft-isolated"
+    },
+    {
+      "name": "karpathy-guidelines",
+      "repo": "multica-ai/andrej-karpathy-skills",
+      "commit": "2c606141936f1eeef17fa3043a72095b4765b9c2",
+      "sparse_paths": [
+        "skills/karpathy-guidelines"
+      ],
+      "license": "MIT",
+      "isolation_tier": "permissive"
+    },
+    {
+      "name": "lark-cli-skills",
+      "repo": "larksuite/cli",
+      "commit": "14a3213038eaf563fb2c1234fe20c92981cc8ed9",
+      "sparse_paths": [
+        "skills"
+      ],
+      "license": "MIT",
+      "isolation_tier": "permissive"
+    },
+    {
+      "name": "mattpocock-skills",
+      "repo": "mattpocock/skills",
+      "commit": "e74f0061bb67222181640effa98c675bdb2fdaa7",
+      "sparse_paths": [
+        "."
+      ],
+      "license": "MIT",
+      "isolation_tier": "permissive"
+    },
+    {
+      "name": "nuwa-skill",
+      "repo": "alchaincyf/nuwa-skill",
+      "commit": "ea4b9abfe0e60e5051ed946c70e51434402d3545",
+      "sparse_paths": [
+        "assets",
+        "references",
+        "scripts"
+      ],
+      "license": "MIT",
+      "isolation_tier": "permissive"
+    },
+    {
+      "name": "paper-orchestra",
+      "repo": "Ar9av/PaperOrchestra",
+      "commit": "5eda989cc284a32e27dfd08f881e958a3b317406",
+      "sparse_paths": [
+        "."
+      ],
+      "license": "MIT",
+      "isolation_tier": "permissive"
+    },
+    {
+      "name": "presentation-as-code",
+      "repo": "xiaohongsimon/presentation-as-code",
+      "commit": "ea1eb7ab7ae5ae7968dee590fded1dd7bd6b3ba6",
+      "sparse_paths": [
+        "."
+      ],
+      "license": "MIT",
+      "isolation_tier": "permissive"
+    },
+    {
+      "name": "readme-blueprint-generator",
+      "repo": "github/awesome-copilot",
+      "commit": "c8d54ebc290b4c6dbb65b4d6294522c6e2ec171c",
+      "sparse_paths": [
+        "skills/readme-blueprint-generator"
+      ],
+      "license": "MIT",
+      "isolation_tier": "permissive"
+    },
+    {
+      "name": "shadcn",
+      "repo": "shadcn-ui/ui",
+      "commit": "ced2a5beb5069e87df5cdc08b1f034a38e8f37a3",
+      "sparse_paths": [
+        "skills/shadcn"
+      ],
+      "license": "MIT",
+      "isolation_tier": "permissive"
+    },
+    {
+      "name": "superpowers",
+      "repo": "obra/superpowers",
+      "commit": "f2cbfbefebbfef77321e4c9abc9e949826bea9d7",
+      "sparse_paths": [
+        "skills"
+      ],
+      "license": "MIT",
+      "isolation_tier": "permissive"
+    },
+    {
+      "name": "trailofbits-skills",
+      "repo": "trailofbits/skills",
+      "commit": "a56045e9ae00b3506cacefea0f672aab0a1a6e3c",
+      "sparse_paths": [
+        "plugins"
+      ],
+      "license": "CC-BY-SA-4.0",
+      "isolation_tier": "copyleft-isolated"
+    },
+    {
+      "name": "understand-anything",
+      "repo": "Egonex-AI/Understand-Anything",
+      "commit": "470cc01dc5f9236a93eb704afdd479cd5db79710",
+      "sparse_paths": [
+        "understand-anything-plugin/skills"
+      ],
+      "license": "MIT",
+      "isolation_tier": "permissive"
+    }
+  ]
+}
